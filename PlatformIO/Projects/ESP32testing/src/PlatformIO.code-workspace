@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "../../../../Git Repos/TI-Software-/ATtiny85_stuff/PlatformIO"
+		},
+		{
+			"name": "ESP32testing",
+			"path": ".."
+		}
+	],
+	"settings": {}
+}
