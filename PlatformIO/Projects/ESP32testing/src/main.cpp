@@ -7,6 +7,8 @@
 #define SPI_MOSI_PIN 23
 #define SPI_SS_PIN 5
 
+int deelay = 1000;
+
 uint8_t bArr[4] = {0,0,0,0};
 
 SPISettings spiSETTINGS(10000, MSBFIRST, SPI_MODE0);
@@ -21,7 +23,6 @@ void setup() {
 //Recieves 4 bytes from the ATtiny, and converts them back into a float
 void loop() {
   digitalWrite(SPI_SS_PIN, LOW);
-  delay(1);
   SPI.beginTransaction(spiSETTINGS);
   //'Stitches' the received 4 seperate bytes into one byte array of 4 bytes
   for(int i = 0; i< 4; i++){
@@ -32,5 +33,5 @@ void loop() {
   Serial.println(value);
   SPI.endTransaction();
   digitalWrite(SPI_SS_PIN, HIGH);
-  delay(999);
+  delay(deelay);
 }
