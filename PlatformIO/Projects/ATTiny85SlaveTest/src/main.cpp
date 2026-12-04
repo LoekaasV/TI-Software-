@@ -1,6 +1,8 @@
 #include <Arduino.h>
 #include "SPIslave.h"
 
+#define PB4 A2
+
 void atSlave(){
   float maxV = 3.3;
   float value = (analogRead(PB4) / 1023.0f) * maxV;
