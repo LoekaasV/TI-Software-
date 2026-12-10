@@ -24,6 +24,7 @@ void setup() {
 void loop() {
   digitalWrite(SPI_SS_PIN, LOW);
   SPI.beginTransaction(spiSETTINGS);
+  delay(1); // Delay needed for it to work
   //'Stitches' the received 4 seperate bytes into one byte array of 4 bytes
   for(int i = 0; i< 4; i++){
     uint8_t recData = SPI.transfer(0x55);
@@ -33,5 +34,5 @@ void loop() {
   Serial.println(value);
   SPI.endTransaction();
   digitalWrite(SPI_SS_PIN, HIGH);
-  delay(deelay);
+  delay(deelay-1);
 }
