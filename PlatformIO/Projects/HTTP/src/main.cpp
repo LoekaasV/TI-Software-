@@ -41,9 +41,10 @@ void setup() {
 void loop() {
   if (WiFi.status() == WL_CONNECTED) {
     //Client for HTTPS
-    WiFiClientSecure client;
+    //WiFiClientSecure client;
+    WiFiClient client;
     //Only needed for connecting with HTTPS servers, like PulsarIoT 
-    client.useBuiltinCACertBundle();
+    //client.useBuiltinCACertBundle();
 
     HTTPClient http;
     if (http.begin(client, serverUrl)) {
